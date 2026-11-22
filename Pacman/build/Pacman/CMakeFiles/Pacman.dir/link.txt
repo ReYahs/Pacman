@@ -1,1 +1,0 @@
-/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/Pacman.dir/link.d CMakeFiles/Pacman.dir/Pacman.cpp.o CMakeFiles/Pacman.dir/player.cpp.o CMakeFiles/Pacman.dir/ghost.cpp.o -o Pacman
