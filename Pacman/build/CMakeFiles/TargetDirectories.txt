@@ -1,0 +1,5 @@
+/home/reyahs/Public/prg/Pacman/Pacman/build/CMakeFiles/edit_cache.dir
+/home/reyahs/Public/prg/Pacman/Pacman/build/CMakeFiles/rebuild_cache.dir
+/home/reyahs/Public/prg/Pacman/Pacman/build/Pacman/CMakeFiles/Pacman.dir
+/home/reyahs/Public/prg/Pacman/Pacman/build/Pacman/CMakeFiles/edit_cache.dir
+/home/reyahs/Public/prg/Pacman/Pacman/build/Pacman/CMakeFiles/rebuild_cache.dir
