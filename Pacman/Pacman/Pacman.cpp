@@ -13,12 +13,21 @@ using namespace std;
 
 int main()
 {
+	char direction;
+	playerX = 4;
+	playerY = 4;
+
 	enum level lvl; // Nastavení levelu na 1
 	printf("Zadejte level (1, 2, 3): ");
 	scanf("%d", &lvl);
 	Barva(); // Nastavení barvy konzole ve windows  (z menu.cpp)
-	menu();
-	mapa(lvl);
-	cout << "Hello CMake." << endl;
-	return 0;
+	drawPlayeronMap(lvl);
+	while (1) {
+        scanf(" %c", &direction);
+
+        movePlayer(direction);
+
+        drawPlayeronMap(lvl);
+    }
+    return 0;
 }
