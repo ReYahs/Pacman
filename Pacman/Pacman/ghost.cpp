@@ -15,9 +15,7 @@ mt19937 gen(rd());
 uniform_int_distribution<> randomDirection(0, 3);
 
 void ghostvisualize() {
-    cout << "G1(" << ghost1X << ", " << ghost1Y << ")" << endl;
-    cout << "G2(" << ghost2X << ", " << ghost2Y << ")" << endl;
-    cout << "G3(" << ghost3X << ", " << ghost3Y << ")" << endl;
+    printf("G1(%d, %d) G2(%d, %d) G3(%d, %d)\n", ghost1X, ghost1Y, ghost2X, ghost2Y, ghost3X, ghost3Y);
 }
 void moveGhost1(){
     int x = randomDirection(gen); // C# byl lepší tam byl random randint = (
