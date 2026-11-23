@@ -1,5 +1,11 @@
 ﻿// Pacman.cpp: Definuje vstupní bod pro aplikaci.
 //
+#ifdef _WIN32
+    #include <conio.h>
+#else
+    #include <termios.h>
+    #include <unistd.h>
+#endif
 
 #include "Pacman.h"
 #include "player.h"
@@ -11,6 +17,23 @@
 
 using namespace std;
 
+char getInput() {
+#ifdef _WIN32
+    return _getch();
+#else
+    struct termios oldt, newt;
+    tcgetattr(STDIN_FILENO, &oldt);
+    newt = oldt;
+    newt.c_lflag &= ~(ICANON | ECHO);
+    tcsetattr(STDIN_FILENO, TCSANOW, &newt);
+
+    char ch = getchar();
+
+    tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
+    return ch;
+#endif
+}
+
 int main()
 {
 	char direction;
@@ -21,13 +44,16 @@ int main()
 	printf("Zadejte level (1, 2, 3): ");
 	scanf("%d", &lvl);
 	Barva(); // Nastavení barvy konzole ve windows  (z menu.cpp)
-	drawPlayeronMap(lvl);
+	printf("\033[2J\033[H");
 	while (1) {
-        scanf(" %c", &direction);
+        direction = getInput();
 
         movePlayer(direction);
-
-        drawPlayeronMap(lvl);
+	
+		printf("\033[2J\033[H");
+		
+		drawPlayeronMap(lvl);
+		fflush(stdout);
     }
     return 0;
 }
