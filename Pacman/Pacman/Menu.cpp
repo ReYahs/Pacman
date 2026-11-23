@@ -14,7 +14,7 @@ char * menu(){
 	return Username;
 }
 
-// barvy attribute = background * 16 + foreground 
+
 void Barva() {
 	
 }

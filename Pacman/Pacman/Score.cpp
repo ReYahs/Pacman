@@ -1,5 +1,6 @@
 // Score, ukladani do souboru a zobrazeni
 #include "Score.h"
+#include "Maps.h"
 #include <stdio.h>
 
 // \r pro přepsávání řádku
