@@ -57,6 +57,9 @@ char* GameScore(char * character, enum level lvl) {
 }
 
 void VypsaniScore(char * name, int score) {
+
+	char NazevTabulky[2][6] = { "Jmeno", "Score" };
+	
 	// načtení score ze souboru
 	// výpis score
 	// 5 nejlepších score ... sorting mechanismus

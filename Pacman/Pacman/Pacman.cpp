@@ -16,7 +16,7 @@ int main()
 	enum level lvl; // Nastavení levelu na 1
 	printf("Zadejte level (1, 2, 3): ");
 	scanf("%d", &lvl);
-	//Barva(); // Nastavení barvy konzole ve windows  (z menu.cpp)
+	Barva(); // Nastavení barvy konzole ve windows  (z menu.cpp)
 	menu();
 	mapa(lvl);
 	cout << "Hello CMake." << endl;
