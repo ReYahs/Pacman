@@ -13,6 +13,7 @@ using namespace std;
 
 int main()
 {
+	Barva(); // Nastavení barvy konzole ve windows 
 	menu();
 	cout << "Hello CMake." << endl;
 	return 0;
