@@ -21,10 +21,10 @@ char* GameScore() {
 
 	// výpis score POD MAPOU ...
 	printf("\rScore: %s", score);
-	return 0;
+	return score;
 }
 
-void VypsaniScore(char * name) {
+void VypsaniScore(char * name, int score) {
 	// načtení score ze souboru
 	// výpis score
 	// 5 nejlepších score ... sorting mechanismus

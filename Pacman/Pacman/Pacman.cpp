@@ -15,6 +15,7 @@ int main()
 {
 	Barva(); // Nastavení barvy konzole ve windows 
 	menu();
+	mapa();
 	cout << "Hello CMake." << endl;
 	return 0;
 }
