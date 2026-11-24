@@ -3,8 +3,10 @@
 #include <string.h>
 #include "Menu.h"
 
+char Username[21];
+
 char * menu(){
-	char Username[21];
+	
 	printf("Zadejte uzivatelske jmeno (max. 20 znaku): ");
 	scanf("%s", Username);
 	while (strlen(Username) > 20) {

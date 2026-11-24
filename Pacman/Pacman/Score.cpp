@@ -1,6 +1,7 @@
 // Score, ukladani do souboru a zobrazeni
 #include "Score.h"
 #include "Maps.h"
+#include "Menu.h"
 #include <stdio.h>
 
 static int score = 0;
@@ -61,14 +62,15 @@ char* GameScore(char * character, enum level lvl) {
 	return ZAPISscore;
 }
 
-void VypsaniScore(char * name) {
+void VypsaniScore() {
 
 	char NazevTabulky[2][6] = { "Jmeno", "Score" };
 	FILE* soubor;
 
 	soubor = fopen("score.txt", "a+");
 	// načtení score ze souboru
-	fprintf(soubor, "%s %d\n", name, score);
+	fprintf(soubor, "%s %s\n", NazevTabulky[0], NazevTabulky[1]);
+	fprintf(soubor, "%s %d\n", Username, score);
 	// výpis score
 	// 5 nejlepších score ... sorting mechanismus
 	// (místo na 6. score, poslední se po sort vy,mazat)

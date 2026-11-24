@@ -40,7 +40,7 @@ return 0;
 
 int main()
 {
-	char direction;
+	char direction = 'd';
 	playerX = 10;
 	playerY = 9;
 
@@ -50,7 +50,7 @@ int main()
     mapa(lvl);
 	Barva(); // Nastavení barvy konzole ve windows  (z menu.cpp)
     menu();
-    
+ 
 
 	printf("\033[2J\033[H");
     auto lastMove = std::chrono::steady_clock::now();
