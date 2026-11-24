@@ -5,6 +5,7 @@
 #else
     #include <termios.h>
     #include <unistd.h>
+    #include <poll.h>
 #endif
 
 #include "Pacman.h"
@@ -47,16 +48,28 @@ int main()
 	scanf("%d", &lvl);
 	Barva(); // Nastavení barvy konzole ve windows  (z menu.cpp)
     menu();
+
+
 	printf("\033[2J\033[H");
 	while (1) {
-        direction = getInput();
+    #ifdef _WIN32
+        if (_kbhit()) {
+            direction = _getch();
+        }
+    #else
+        struct pollfd pfd;
+        pfd.fd = STDIN_FILENO;
+        pfd.events = POLLIN;
 
-        movePlayer(direction);
-	
-		printf("\033[2J\033[H");
-		
-		drawPlayeronMap(lvl);
-		fflush(stdout);
-    }
-    return 0;
+        if (poll(&pfd, 1, 0) > 0 && (pfd.revents & POLLIN)) {
+            direction = getchar();
+        }
+    #endif
+
+    movePlayer(direction);
+
+    printf("\033[2J\033[H");
+    drawPlayeronMap(lvl);
+    fflush(stdout);
+}
 }
