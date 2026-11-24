@@ -19,6 +19,20 @@ static const char mapa1[H][W + 1] = {
 "  ################### "
 };
 
+static const char mapa2[H][W + 1] = {
+"  ################### ",
+"  #.................# ",
+"  #.................# ",
+"  #.................# ",
+"  #.................# ",
+" <...................>",
+"  #.................# ",
+"  #.................# ",
+"  #.................# ",
+"  #.................# ",
+"  ################### "
+};
+
 static const char mapa3[H][W + 1] = {
         " ################### ",
         " #o#......#......#o# ",
@@ -38,9 +52,11 @@ int mapa(enum level lvl) {
 
     switch (lvl) {
 	case Prvni:
+        memcpy(mapData, mapa1, sizeof(mapData));
 		// Základní mapa
 		break;
 	case Druhy:
+        memcpy(mapData, mapa2, sizeof(mapData));
 		// Mapa 2
 		break;
 	case Treti:
