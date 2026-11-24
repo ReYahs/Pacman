@@ -44,6 +44,7 @@ int main()
 	printf("Zadejte level (1, 2, 3): ");
 	scanf("%d", &lvl);
 	Barva(); // Nastavení barvy konzole ve windows  (z menu.cpp)
+    menu();
 	printf("\033[2J\033[H");
 	while (1) {
         direction = getInput();

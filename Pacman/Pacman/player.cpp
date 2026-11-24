@@ -16,16 +16,24 @@ int playerY = 0;
 void movePlayer(char direction) {
     switch (direction) {
         case 'w':
-            playerY--;
+            if (playerY > 0 && mapData[playerY - 1][playerX] != '#') {
+                playerY--;
+            }
             break;
         case 's':
-            playerY++;
+            if (playerY < H - 1 && mapData[playerY + 1][playerX] != '#'){
+                playerY++;
+            }
             break;
         case 'a':
-            playerX--;
+            if (playerX > 0 && mapData[playerY][playerX - 1] != '#') {
+                playerX--;
+            }
             break;
         case 'd':
-            playerX++;
+            if (playerX < W - 1 && mapData[playerY][playerX + 1] != '#') {
+                playerX++;
+            }
             break;
     }
 }
