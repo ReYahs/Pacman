@@ -65,9 +65,9 @@ int mapa(enum level lvl) {
 		break;
     }
     
-	for (int i = 0; i < H; i++) {
-		printf("%s\n", mapData[i]);
-	}
+	// for (int i = 0; i < H; i++) {
+	// 	printf("%s\n", mapData[i]);
+	// }
 
 
 	return 0;

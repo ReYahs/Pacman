@@ -8,6 +8,7 @@
     #include <poll.h>
 #endif
 
+#include <chrono>
 #include "Pacman.h"
 #include "player.h"
 #include "ghost.h"
@@ -40,18 +41,30 @@ return 0;
 int main()
 {
 	char direction;
-	playerX = 4;
-	playerY = 4;
+	playerX = 10;
+	playerY = 9;
 
 	enum level lvl; // Nastavení levelu na 1
 	printf("Zadejte level (1, 2, 3): ");
 	scanf("%d", &lvl);
+    mapa(lvl);
 	Barva(); // Nastavení barvy konzole ve windows  (z menu.cpp)
     menu();
 
 
 	printf("\033[2J\033[H");
+    auto lastMove = std::chrono::steady_clock::now();
 	while (1) {
+    #ifndef _WIN32
+        struct termios oldt, newt;
+
+        tcgetattr(STDIN_FILENO, &oldt);
+        newt = oldt;
+        newt.c_lflag &= ~(ICANON | ECHO);
+        newt.c_cc[VMIN] = 0;
+        newt.c_cc[VTIME] = 0;
+        tcsetattr(STDIN_FILENO, TCSANOW, &newt);
+    #endif
     #ifdef _WIN32
         if (_kbhit()) {
             direction = _getch();
@@ -66,10 +79,17 @@ int main()
         }
     #endif
 
-    movePlayer(direction);
+    auto now = std::chrono::steady_clock::now();
 
-    printf("\033[2J\033[H");
+    if (now - lastMove >= std::chrono::milliseconds(150)) {
+        movePlayer(direction);
+        lastMove = now;
+
+        printf("\033[2J\033[H");
     drawPlayeronMap(lvl);
     fflush(stdout);
-}
+    }
+
+    std::chrono::milliseconds(150);
+    }
 }
