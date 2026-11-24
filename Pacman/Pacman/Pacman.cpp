@@ -19,7 +19,8 @@ using namespace std;
 
 char getInput() {
 #ifdef _WIN32
-    return _getch();
+   char ch = _getch();
+   return ch;
 #else
     struct termios oldt, newt;
     tcgetattr(STDIN_FILENO, &oldt);
@@ -32,6 +33,7 @@ char getInput() {
     tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
     return ch;
 #endif
+return 0;
 }
 
 int main()
