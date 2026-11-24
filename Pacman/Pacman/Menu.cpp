@@ -17,6 +17,6 @@ char * menu(){
 
 void Barva() {
 
-	const char *colour = "\033[38;5;235m";
+	const char *colour = "\033[38;5;31m";
 	printf("%s", colour);
 }
