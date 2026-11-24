@@ -48,7 +48,7 @@ int main()
 	scanf("%d", &lvl);
 	Barva(); // Nastavení barvy konzole ve windows  (z menu.cpp)
     menu();
-
+    
 
 	printf("\033[2J\033[H");
 	while (1) {

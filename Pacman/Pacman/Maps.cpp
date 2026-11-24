@@ -53,11 +53,9 @@ int mapa(enum level lvl) {
     switch (lvl) {
 	case Prvni:
         memcpy(mapData, mapa1, sizeof(mapData));
-		// Základní mapa
 		break;
 	case Druhy:
-        memcpy(mapData, mapa2, sizeof(mapData));
-		// Mapa 2
+		memcpy(mapData, mapa2, sizeof(mapData));
 		break;
 	case Treti:
         memcpy(mapData, mapa3, sizeof(mapData));
@@ -68,8 +66,6 @@ int mapa(enum level lvl) {
 	for (int i = 0; i < H; i++) {
 		printf("%s\n", mapData[i]);
 	}
-
-
 	return 0;
 }
 
