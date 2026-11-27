@@ -9,11 +9,11 @@ int pocetTecek = 0;
 static int StartTecek(enum level lvl) {
 	switch (lvl) {
 	case Prvni:
-		return 98;
+		return 93;
 	case Druhy:
-		return 98;
-	case Treti:
 		return 94;
+	case Treti:
+		return 92;
 	}
 	return 0;
 }
@@ -67,7 +67,8 @@ int GameScore(enum level lvl) {
 	return score;
 }
 
-void VypsaniScore() {
+void VypsaniScore(enum level lvl) {
+	score = GameScore(lvl);
 	char ZAPISscore[7] = "0"; // 6 číslic score
 	sprintf(ZAPISscore, "%06d", score);
 

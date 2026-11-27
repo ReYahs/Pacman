@@ -6,4 +6,4 @@ extern int score;
 extern int pocetTecek;
 
 int GameScore(enum level lvl);
-void VypsaniScore();
+void VypsaniScore(enum level lvl);

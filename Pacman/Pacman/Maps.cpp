@@ -44,9 +44,9 @@ static const char mapa3[H][W + 1] = {
 " #.##.#.## ##....#.# ",
 "<.....#.#   #.####..>",
 " ##.#.#.#####....#.# ",
-" #..#......#..##...# ",
+" #..#......#o.##...# ",
 " #.##.#.#####.#.##.# ",
-" #o...#...........o# ",
+" #o...#............# ",
 " ################### "
 };
 
@@ -70,11 +70,11 @@ int mapa(enum level lvl) {
         //     destination, source, number of bytes (11 * 23 = 253)
 		break;
     }
-	/*
-	for (int i = 0; i < TresenNahodnyCas) {
+	
+	for (int i = 0; i < TresenNahodnyCas; i++) {
 		mapData[TresenY][TresenX] = 'T';
 	}
-	*/
+	
 	return 0;
 }
 
