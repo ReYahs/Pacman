@@ -41,8 +41,6 @@ return 0;
 int main()
 {
 	char direction = 'd';
-	playerX = 10;
-	playerY = 9;
 
 	enum level lvl; // Nastavení levelu na 1
 	printf("Zadejte level (1, 2, 3): ");

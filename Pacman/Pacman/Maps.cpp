@@ -1,5 +1,6 @@
 // 3 mapy postupně těžší??? 
 #include "Maps.h"
+#include "Score.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -38,21 +39,23 @@ static const char mapa3[H][W + 1] = {
 " #o#......#......#o# ",
 " #...#.##.#.##.#.#.# ",
 " #.##.......#..#...# ",
-" #...#..## ##.###.## ",
-"<...##..#   #.......>",
-" #......#######..#.# ",
+" #....#.## ##.###.## ",
+"<..####.#   #.......>",
+" #......#####.##.#.# ",
 " #.#..#..........#.# ",
-" #o#....#####...##.# ",
-" #...#........#...o# ",
+" #o##...#####.#.##.# ",
+" #....#.......#...o# ",
 " ################### "
 };
 
 
 int mapa(enum level lvl) {
+	
 
     switch (lvl) {
 	case Prvni:
         memcpy(mapData, mapa1, sizeof(mapData));
+		
 		break;
 	case Druhy:
 		memcpy(mapData, mapa2, sizeof(mapData));
@@ -62,13 +65,6 @@ int mapa(enum level lvl) {
         //     destination, source, number of bytes (11 * 23 = 253)
 		break;
     }
-    
-
-//	// for (int i = 0; i < H; i++) {
-//	// 	printf("%s\n", mapData[i]);
-//	// }
-
-
 	return 0;
 }
 

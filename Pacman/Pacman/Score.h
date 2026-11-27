@@ -1,5 +1,9 @@
 #pragma once
 #include "Maps.h"
+#include "player.h"
 
-char* GameScore(char * character, enum level lvl);
+extern int score;
+extern int pocetTecek;
+
+int GameScore(enum level lvl);
 void VypsaniScore();

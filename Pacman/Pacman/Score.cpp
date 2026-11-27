@@ -4,65 +4,72 @@
 #include "Menu.h"
 #include <stdio.h>
 
-static int score = 0;
+int score = 0;
+
+static int StartTecek(enum level lvl) {
+	switch (lvl) {
+	case Prvni:
+		return 98;
+	case Druhy:
+		return 98;
+	case Treti:
+		return 94;
+	}
+	return 0;
+}
+
 // \r pro přepsávání řádku
-char* GameScore(char * character, enum level lvl) {
-	
+int GameScore(enum level lvl) {
+	int pocetTecek = StartTecek(lvl);
+	char character = mapData[playerY][playerX];
 	// score v levelu
 	// přidávání score ...
 
 	// 10 bodu za každou .
-	if (*character == '.') {
-		*character = ' '; 
+	if (character == '.') {
+		mapData[playerY][playerX] = ' ';
 		score = score + 10;
+		pocetTecek--;
 	}
 	// 100 za každý o => změna ghoustů
-	else if (*character == 'o') {
-		*character = ' ';
+	else if (character == 'o') {
+		mapData[playerY][playerX] = ' ';
 		score = score + 100;
 	}
 	// 200 bodu za každého ducha modrého
-	else if (*character == 'G') { // modrý duch
+	else if (character == 'G') { // modrý duch
 		score = score + 200;
 	}
-
-	switch (lvl) {
-		// 100 bodu za každou T (třešeň) lv 1
-	case Prvni:
-		if (*character == 'T')
-		{
-			*character = ' ';
+	if (character == 'T')
+	{
+		mapData[playerY][playerX] = ' ';
+		switch (lvl) {
+			// 100 bodu za každou T (třešeň) lv 1
+		case Prvni:
 			score = score + 100;
-		}
-		break;
-		// 300 bodu za každou T (třešeň) lv 2
-	case Druhy:
-		if (*character == 'T')
-		{
-			*character = ' ';
+			break;
+			// 300 bodu za každou T (třešeň) lv 2
+		case Druhy:
 			score = score + 300;
-		}
-		break;
-		// 500 bodu za každou T (třešeň) lv 3
-	case Treti:
-		if (*character == 'T')
-		{
-			*character = ' ';
+			break;
+			// 500 bodu za každou T (třešeň) lv 3
+		case Treti:
 			score = score + 500;
+			break;
 		}
-		break;
+		
 	}
+
+	
 	// porovnávání s mapou 
-
-	char ZAPISscore[7] = "0"; // 6 číslic score
-	sprintf(ZAPISscore, "%06d", score);
-
-	// výpis score POD MAPOU ...
-	printf("\rScore: %s", ZAPISscore);
-	return ZAPISscore;
+	
+	
+	return score;
 }
 
 void VypsaniScore() {
+	char ZAPISscore[7] = "0"; // 6 číslic score
+	sprintf(ZAPISscore, "%06d", score);
 
 	char NazevTabulky[2][6] = { "Jmeno", "Score" };
 	FILE* soubor;

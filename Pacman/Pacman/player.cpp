@@ -2,12 +2,13 @@
 #include <stdio.h>
 #include "player.h"
 #include "Maps.h"
+#include "Score.h"
 using namespace std;
 #define PLAYER_COLOR "\033[33m"
 #define RESET_COLOR  "\033[0m"
 
-int playerX = 0;
-int playerY = 0;
+int playerX = 10;
+int playerY = 9;
 
 // void playervisualize() {
 //     printf(PLAYER_COLOR "C(%d, %d)\n" RESET_COLOR, playerX, playerY);
@@ -51,4 +52,6 @@ void drawPlayeronMap(enum level lvl) {
         }
         printf("\n");
     }
+	printf("Score: %d\n", GameScore(lvl));
+    
 }
