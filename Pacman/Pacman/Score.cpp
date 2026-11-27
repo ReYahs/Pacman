@@ -5,7 +5,7 @@
 #include <stdio.h>
 
 int score = 0;
-
+int pocetTecek = 0;
 static int StartTecek(enum level lvl) {
 	switch (lvl) {
 	case Prvni:
