@@ -80,6 +80,9 @@ int main()
     auto now = std::chrono::steady_clock::now();
 
     if (now - lastMove >= std::chrono::milliseconds(150)) {
+        moveGhost1();
+        moveGhost2();
+        moveGhost3();
         movePlayer(direction);
         lastMove = now;
 
