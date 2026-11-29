@@ -14,7 +14,6 @@
 #include "ghost.h"
 #include "Maps.h"
 #include "Menu.h"
-#include "Score.h"
 
 
 using namespace std;
@@ -35,7 +34,6 @@ char getInput() {
     tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
     return ch;
 #endif
-return 0;
 }
 
 int main()
@@ -54,15 +52,10 @@ int main()
     
     */
    
- 
     mapa(lvl);
 	Barva(); // Nastavení barvy konzole ve windows  (z menu.cpp)
     menu();
  
-
-	printf("\033[2J\033[H");
-    auto lastMove = std::chrono::steady_clock::now();
-	while (1) {
     #ifndef _WIN32
         struct termios oldt, newt;
 
@@ -73,6 +66,10 @@ int main()
         newt.c_cc[VTIME] = 0;
         tcsetattr(STDIN_FILENO, TCSANOW, &newt);
     #endif
+
+	printf("\033[2J\033[H");
+    auto lastMove = std::chrono::steady_clock::now();
+	while (1) {
     #ifdef _WIN32
         if (_kbhit()) {
             direction = _getch();
@@ -86,7 +83,7 @@ int main()
             direction = getchar();
         }
     #endif
-
+    
     auto now = std::chrono::steady_clock::now();
 
     if (now - lastMove >= std::chrono::milliseconds(150)) {
