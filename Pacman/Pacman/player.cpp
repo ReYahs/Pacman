@@ -14,6 +14,7 @@ using namespace std;
 #define Ghost_BLUE "\033[34m"  //Blue
 
 bool blueMode = false;
+std::chrono::steady_clock::time_point blueModeEnd;
 int playerX = 10;
 int playerY = 9;
 
