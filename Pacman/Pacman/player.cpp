@@ -19,6 +19,7 @@ int playerY = 9;
 // }
 
 void movePlayer(char direction) {
+    checkTeleport(playerX, playerY);
     if ((playerX == ghost1X && playerY == ghost1Y) || (playerX == ghost2X && playerY == ghost2Y) || (playerX == ghost3X && playerY == ghost3Y)){
         printf("Game Over! You were caught by a ghost.\n");
         exit(0);

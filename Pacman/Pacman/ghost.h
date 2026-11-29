@@ -6,3 +6,4 @@ void ghostvisualize(void);
 void moveGhost1(void);
 void moveGhost2(void);
 void moveGhost3(void);
+void checkTeleport(int& x, int& y);
