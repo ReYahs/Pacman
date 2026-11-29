@@ -84,7 +84,7 @@ void drawPlayeronMap(enum level lvl) {
             if (x == playerX && y == playerY) {
                 printf(PLAYER_COLOR "C" RESET_COLOR);
             }
-            if (bluemode){
+            else if (blueMode){
                 if (x == ghost1X && y == ghost1Y) {
                     printf(Ghost_BLUE "G" RESET_COLOR);
                 }

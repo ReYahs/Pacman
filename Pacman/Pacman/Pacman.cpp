@@ -79,14 +79,14 @@ int main()
 
     auto now = std::chrono::steady_clock::now();
 
-    if (now - lastMove >= std::chrono::milliseconds(150)) {
-        bluemode();
+    if (now - lastMove >= std::chrono::milliseconds(150)) { 
         moveGhost1();
         moveGhost2();
         moveGhost3();
         if (!movePlayer(direction)) {
             break;
         }
+        bluemode();
         lastMove = now;
 
         printf("\033[2J\033[H");
