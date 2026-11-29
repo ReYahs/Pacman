@@ -47,33 +47,35 @@ bool movePlayer(char direction) {
             break;
     }
     if ((playerX == ghost1X && playerY == ghost1Y) || (playerX == ghost2X && playerY == ghost2Y) || (playerX == ghost3X && playerY == ghost3Y)){
-        printf("Game Over! You were caught by a ghost.\n");
-        return false;
+        if(blueMode){
+            if (playerX == ghost1X && playerY == ghost1Y) {
+                ghost1X = 9;
+                ghost1Y = 5;
+            }
+            else if (playerX == ghost2X && playerY == ghost2Y) {
+                ghost2X = 10;
+                ghost2Y = 5;
+            }
+            else if (playerX == ghost3X && playerY == ghost3Y) {
+                ghost3X = 11;
+                ghost3Y = 5;
+            }
+        }
+        else{
+            printf("Game Over! You were caught by a ghost.\n");
+            return false;
+        }
     }
     return true;
 }
 
 bool bluemode(){
     if (mapData[playerY][playerX] == 'o') {
-        blueModeEnd = std::chrono::steady_clock::now() + std::chrono::seconds(8);
+        blueModeEnd = std::chrono::steady_clock::now() + std::chrono::seconds(5);
         blueMode = true;
     }
     else if (blueMode && std::chrono::steady_clock::now() >= blueModeEnd) {
         blueMode = false;
-    }
-    else if (blueMode && ((playerX == ghost1X && playerY == ghost1Y) || (playerX == ghost2X && playerY == ghost2Y) || (playerX == ghost3X && playerY == ghost3Y))) {
-        if (playerX == ghost1X && playerY == ghost1Y) {
-            ghost1X = 9;
-            ghost1Y = 5;
-        }
-        else if (playerX == ghost2X && playerY == ghost2Y) {
-            ghost2X = 10;
-            ghost2Y = 5;
-        }
-        else if (playerX == ghost3X && playerY == ghost3Y) {
-            ghost3X = 11;
-            ghost3Y = 5;
-        }
     }
     return blueMode;
 }
@@ -93,6 +95,9 @@ void drawPlayeronMap(enum level lvl) {
                 }
                 else if (x == ghost3X && y == ghost3Y) {
                     printf(Ghost_BLUE "G" RESET_COLOR);
+                }
+                else {
+                    printf("%c", mapData[y][x]);
                 }
             }
             else if (x == ghost1X && y == ghost1Y) {
