@@ -5,9 +5,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <chrono>
+#include <string.h>
 
 int score = 0;
 int pocetTecek = 0;
+static bool uzZapsano = false;
+
 static int StartTecek(enum level lvl) {
 	switch (lvl) {
 	case Prvni:
@@ -28,12 +31,16 @@ enum level DalsiLevel(enum level lvl) {
 	}
 }
 
+void UlozScore() {
+	if (uzZapsano || score == 0) return;
+	uzZapsano = true;
+	VypsaniScore(score);
+}
+
 void LevelUpdate(enum level* lvl) {
-	GameScore(*lvl);
 	if (*lvl == Treti) {
 		printf("Vsechny levely dokonceny!\n");
-		VypsaniScore();
-		exit(0);
+		UlozScore();
 	}
 	*lvl = DalsiLevel(*lvl);
 	StartTecek(*lvl);
@@ -89,29 +96,71 @@ int GameScore(enum level lvl) {
 		LevelUpdate(&lvl);
 		mapa(lvl);
 	}
-	
 	return score;
 }
 
-void VypsaniScore() {
-	char ZAPISscore[7] = "0"; // 6 číslic score
-	sprintf(ZAPISscore, "%06d", score);
+void VypsaniScore(int score) {
+	struct ZaznamScore* noveScore;
+	struct ZaznamScore* aktualni;
+	char ZeSouboru[64];
+	
 
-	char NazevTabulky[2][6] = { "Jmeno", "Score" };
+	noveScore = (struct ZaznamScore*)malloc(sizeof(struct ZaznamScore));
+	if (noveScore == NULL) {
+		printf("Chyba pameti!\n");
+		return;
+	}
+	strcpy_s(noveScore->jmeno, Username);
+	noveScore->score = score;
+	noveScore->poradi = 1;
+	noveScore->dalsi = NULL;
+
 	FILE* soubor;
 
 	soubor = fopen("score.txt", "r"); //txt soubor v build složce
+	if (soubor == NULL) {
+		fgets(ZeSouboru, sizeof(ZeSouboru), soubor);
+		soubor = fopen("score.txt", "w"); // vytvoření souboru, pokud neexistuje
+		if (soubor == NULL) {
+			printf("Chyba pri otevirani souboru!\n");
+		}
+		fclose(soubor);
+	}
+
+	
 	// načtení score ze souboru
-	char myString[100];
+	fclose(soubor);
+	soubor = fopen("score.txt", "w"); // otevření souboru pro zápis
 
-	fgets(myString, 100, soubor);
+	if (noveScore->poradi == 1) {
+		aktualni = noveScore;
+	}
 
+	while (aktualni) {
+		if (aktualni->dalsi == NULL) {
+			aktualni->dalsi = noveScore;
+			break;
+		}
+		else if (noveScore->score > aktualni->dalsi->score) {
+			noveScore->dalsi = aktualni->dalsi;
+			aktualni->dalsi = noveScore;
+			noveScore->poradi++;
+			break;
+		}
+	}
+ 
 
-	fprintf(soubor, "%s %s\n", NazevTabulky[0], NazevTabulky[1]);
-	fprintf(soubor, "%s %d\n", Username, score);
-	// výpis score
-	// 5 nejlepších score ... sorting mechanismus
-	// (místo na 6. score, poslední se po sort vy,mazat)
-	// problém s sort musíme podle něj i posunout jména hráčů
+	for (int i = 0; i <= 5; i++) {
+		if (aktualni != NULL) {
+			fprintf(soubor, "%s\t%d\n", aktualni->jmeno, aktualni->score);
+			aktualni = aktualni->dalsi; // tak aby bylo vypsane dle poradi
+		}
+	}
+
+	if (noveScore->poradi > 5) {
+		free(noveScore);
+	}
+
+	
 	fclose(soubor);
 }
