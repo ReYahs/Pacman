@@ -88,10 +88,9 @@ int main()
         }
         bluemode();
         lastMove = now;
-
+        ZobrazeniTresen();
         printf("\033[2J\033[H");
     drawPlayeronMap(lvl);
-    ZobrazeniTresen();
     fflush(stdout);
     }
 

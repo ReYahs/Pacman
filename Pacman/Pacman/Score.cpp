@@ -7,7 +7,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <chrono>
-#include <string.h>
 
 int score = 0;
 int pocetTecek = 0;
@@ -47,6 +46,7 @@ bool LevelUpdate(enum level* lvl) {
 	*lvl = DalsiLevel(*lvl);
 	StartTecek(*lvl);
 	mapa(*lvl);
+	ZobrazeniTresen();
 	playerX = OriginalPlayerX;
 	playerY = OriginalPlayerY;
 	ghost1X = OriginalGhost1X;
@@ -55,6 +55,8 @@ bool LevelUpdate(enum level* lvl) {
 	ghost2Y = OriginalGhost2Y;
 	ghost3X = OriginalGhost3X;
 	ghost3Y = OriginalGhost3Y;
+	ZobrazenaTresen = false;
+	OdpocetBezi = false;
 	return true;
 }
 
@@ -205,6 +207,4 @@ void VypsaniScore(int score) {
 		free(aktualni);
 		aktualni = pomocny;
 	}
-		
-	fclose(soubor);
 }

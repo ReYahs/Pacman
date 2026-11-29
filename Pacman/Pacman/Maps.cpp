@@ -1,7 +1,6 @@
 // 3 mapy postupně těžší??? 
 #include "Maps.h"
 #include "Score.h"
-#include <stdio.h>
 #include <stdlib.h> // pro rand()
 #include <chrono>
 #include <string.h>
@@ -55,7 +54,7 @@ static int TresenX = 10;
 static int TresenY = 7;
 static int CasZobrazeni;
 bool ZobrazenaTresen = false;
-static bool OdpocetBezi = false;
+bool OdpocetBezi = false;
 std::chrono::steady_clock::time_point KonecZobrazeniTresen;
 
 

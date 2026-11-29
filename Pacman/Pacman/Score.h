@@ -1,6 +1,5 @@
 #pragma once
 #include "Maps.h"
-#include "player.h"
 
 struct ZaznamScore {
 	char jmeno[20];
