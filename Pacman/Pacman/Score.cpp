@@ -15,10 +15,13 @@ static int StartTecek(enum level lvl) {
 	switch (lvl) {
 	case Prvni:
 		pocetTecek = 92;
+		break;
 	case Druhy:
 		pocetTecek = 93;
+		break;
 	case Treti:
 		pocetTecek = 91;
+		break;
 	}
 	return pocetTecek;
 }
@@ -97,7 +100,11 @@ int GameScore(enum level lvl) {
 void VypsaniScore(int score) {
 	struct ZaznamScore* noveScore;
 	struct ZaznamScore* aktualni;
+	struct ZaznamScore* zSouboru;
+	struct ZaznamScore* pomocny;
 	char ZeSouboru[64];
+	char ZSoubJmeno[21];
+	int ZSoubScore;
 	
 
 	noveScore = (struct ZaznamScore*)malloc(sizeof(struct ZaznamScore));
@@ -109,23 +116,44 @@ void VypsaniScore(int score) {
 	noveScore->score = score;
 	noveScore->poradi = 1;
 	noveScore->dalsi = NULL;
-
+	
 	FILE* soubor;
 
-	soubor = fopen("score.txt", "r"); //txt soubor v build složce
-	if (soubor == NULL) {
-		fgets(ZeSouboru, sizeof(ZeSouboru), soubor);
-		soubor = fopen("score.txt", "w"); // vytvoření souboru, pokud neexistuje
-		if (soubor == NULL) {
-			printf("Chyba pri otevirani souboru!\n");
+	soubor = fopen("../../score.txt", "r"); //txt soubor v build složce
+	if (soubor != NULL) {
+		while (fgets(ZeSouboru, sizeof(ZeSouboru), soubor) != NULL) {
+			if (sscanf(ZeSouboru, "%20s %d", ZSoubJmeno, &ZSoubScore)) {
+				continue;
+			}
+			zSouboru = (struct ZaznamScore*)malloc(sizeof(struct ZaznamScore));
+			if (zSouboru == NULL) {
+				printf("Chyba paměti\n");
+			}
+			snprintf(zSouboru->jmeno, sizeof(zSouboru->jmeno), "%s", ZSoubJmeno);
+			zSouboru->score = ZSoubScore;
+			zSouboru->poradi = 0;
+			zSouboru->dalsi = NULL;
+			// přidání na konec seznamu
+			if (aktualni == NULL) {
+				aktualni = zSouboru;
+			}
+			else {
+				pomocny = aktualni;
+				while (pomocny->dalsi != NULL) {
+					pomocny = pomocny->dalsi;
+				}
+				pomocny->dalsi = zSouboru;
+			}
 		}
+	
+		fclose(soubor);
 	}
+	// načtení score ze souboru
 
 	
 
-	// načtení score ze souboru
-	fclose(soubor);
-	soubor = fopen("score.txt", "w"); // otevření souboru pro zápis
+
+	soubor = fopen("../../score.txt", "w"); // otevření souboru pro zápis
 
 	if (noveScore->poradi == 1) {
 		aktualni = noveScore;
