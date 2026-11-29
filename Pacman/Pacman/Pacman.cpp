@@ -80,6 +80,7 @@ int main()
     auto now = std::chrono::steady_clock::now();
 
     if (now - lastMove >= std::chrono::milliseconds(150)) {
+        bluemode();
         moveGhost1();
         moveGhost2();
         moveGhost3();

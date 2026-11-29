@@ -4,13 +4,16 @@
 #include "Maps.h"
 #include "Score.h"
 #include "ghost.h"
+#include <chrono>
 using namespace std;
 #define PLAYER_COLOR "\033[33m" //Yelow
 #define RESET_COLOR  "\033[0m"  //Reset
 #define Ghost_COLOR "\033[31m"  //Red
 #define Ghost_COLOR2 "\033[36m" //Cyan
 #define Ghost_COLOR3 "\033[35m" //Magenta
+#define Ghost_BLUE "\033[34m"  //Blue
 
+bool blueMode = false;
 int playerX = 10;
 int playerY = 9;
 
@@ -49,12 +52,48 @@ bool movePlayer(char direction) {
     return true;
 }
 
+bool bluemode(){
+    if (mapData[playerY][playerX] == 'o') {
+        blueModeEnd = std::chrono::steady_clock::now() + std::chrono::seconds(8);
+        blueMode = true;
+    }
+    else if (blueMode && std::chrono::steady_clock::now() >= blueModeEnd) {
+        blueMode = false;
+    }
+    else if (blueMode && ((playerX == ghost1X && playerY == ghost1Y) || (playerX == ghost2X && playerY == ghost2Y) || (playerX == ghost3X && playerY == ghost3Y))) {
+        if (playerX == ghost1X && playerY == ghost1Y) {
+            ghost1X = 9;
+            ghost1Y = 5;
+        }
+        else if (playerX == ghost2X && playerY == ghost2Y) {
+            ghost2X = 10;
+            ghost2Y = 5;
+        }
+        else if (playerX == ghost3X && playerY == ghost3Y) {
+            ghost3X = 11;
+            ghost3Y = 5;
+        }
+    }
+    return blueMode;
+}
+
 void drawPlayeronMap(enum level lvl) {
     for (int y = 0; y < H; y++) {
         for (int x = 0; x < W; x++) {
             if (x == playerX && y == playerY) {
                 printf(PLAYER_COLOR "C" RESET_COLOR);
-            }    
+            }
+            if (bluemode){
+                if (x == ghost1X && y == ghost1Y) {
+                    printf(Ghost_BLUE "G" RESET_COLOR);
+                }
+                else if (x == ghost2X && y == ghost2Y) {
+                    printf(Ghost_BLUE "G" RESET_COLOR);
+                }
+                else if (x == ghost3X && y == ghost3Y) {
+                    printf(Ghost_BLUE "G" RESET_COLOR);
+                }
+            }
             else if (x == ghost1X && y == ghost1Y) {
                 printf(Ghost_COLOR "G" RESET_COLOR);
             }
@@ -71,6 +110,4 @@ void drawPlayeronMap(enum level lvl) {
         printf("\n");
     }
     printf("Score: %d\n", GameScore(lvl));
-
-   
 }
