@@ -109,13 +109,13 @@ int GameScore(enum level& lvl) {
 
 void VypsaniScore(int score) {
 	struct ZaznamScore* noveScore;
-	struct ZaznamScore* aktualni;
+	struct ZaznamScore* aktualni = NULL;
 	struct ZaznamScore* zSouboru;
 	struct ZaznamScore* pomocny;
 	char ZeSouboru[64];
 	char ZSoubJmeno[21];
 	int ZSoubScore;
-	
+	FILE* soubor;
 
 	noveScore = (struct ZaznamScore*)malloc(sizeof(struct ZaznamScore));
 	if (noveScore == NULL) {
@@ -127,17 +127,17 @@ void VypsaniScore(int score) {
 	noveScore->poradi = 1;
 	noveScore->dalsi = NULL;
 	
-	FILE* soubor;
 
 	soubor = fopen("../../score.txt", "r"); //txt soubor v build složce
 	if (soubor != NULL) {
 		while (fgets(ZeSouboru, sizeof(ZeSouboru), soubor) != NULL) {
-			if (sscanf(ZeSouboru, "%20s %d", ZSoubJmeno, &ZSoubScore)) {
+			if (sscanf(ZeSouboru, "%20s %d", ZSoubJmeno, &ZSoubScore) != 2) {
 				continue;
 			}
 			zSouboru = (struct ZaznamScore*)malloc(sizeof(struct ZaznamScore));
 			if (zSouboru == NULL) {
 				printf("Chyba paměti\n");
+				break;
 			}
 			snprintf(zSouboru->jmeno, sizeof(zSouboru->jmeno), "%s", ZSoubJmeno);
 			zSouboru->score = ZSoubScore;
@@ -164,32 +164,39 @@ void VypsaniScore(int score) {
 
 
 	soubor = fopen("../../score.txt", "w"); // otevření souboru pro zápis
-
-	if (noveScore->poradi == 1) {
+	if (aktualni == NULL || noveScore->score > aktualni->score) {
+		noveScore->dalsi = aktualni;
 		aktualni = noveScore;
 	}
-
-	while (aktualni) {
-		if (aktualni->dalsi == NULL) {
-			aktualni->dalsi = noveScore;
-			break;
+	else {
+		pomocny = aktualni;
+		while (pomocny->dalsi != NULL && pomocny->dalsi->score >= noveScore->score) {
+			pomocny = pomocny->dalsi;
 		}
-		else if (noveScore->score > aktualni->dalsi->score) {
-			noveScore->dalsi = aktualni->dalsi;
-			aktualni->dalsi = noveScore;
-			noveScore->poradi++;
-			break;
-		}
-	}
- 
-
-	if (aktualni->poradi < 5) {
-		if (aktualni != NULL) {
-			fprintf(soubor, "%s\t%d\n", aktualni->jmeno, aktualni->score);
-			aktualni = aktualni->dalsi; // tak aby bylo vypsane dle poradi
-		}
+		noveScore->dalsi = pomocny->dalsi;
+		pomocny->dalsi = noveScore;
 	}
 
-	
+	if (soubor != NULL) {
+		fprintf(soubor, "Jmeno\tScore\n");   // hlavička, při čtení se přeskočí
+	}
+
+	pomocny = aktualni;
+	for (int i = 0; i < 5 && pomocny != NULL; i++) {
+		pomocny->poradi = i + 1;
+		if (soubor != NULL) {
+			fprintf(soubor, "%s\t%d\n", pomocny->jmeno, pomocny->score);
+		}
+		pomocny = pomocny->dalsi;
+	}
+	if (soubor != NULL) fclose(soubor);
+
+	// uvolnění celého seznamu (noveScore je jeho součástí)
+	while (aktualni != NULL) {
+		pomocny = aktualni->dalsi;
+		free(aktualni);
+		aktualni = pomocny;
+	}
+		
 	fclose(soubor);
 }
