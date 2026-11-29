@@ -14,11 +14,11 @@ static bool uzZapsano = false;
 static int StartTecek(enum level lvl) {
 	switch (lvl) {
 	case Prvni:
-		pocetTecek = 94;
+		pocetTecek = 92;
 	case Druhy:
-		pocetTecek = 95;
-	case Treti:
 		pocetTecek = 93;
+	case Treti:
+		pocetTecek = 91;
 	}
 	return pocetTecek;
 }
@@ -65,11 +65,6 @@ int GameScore(enum level lvl) {
 		score = score + 100;
 		pocetTecek--;
 	}
-	// 200 bodu za každého ducha modrého
-	else if (character == 'G') { // modrý duch
-		score = score + 200;
-	}
-
 	
 	if (character == 'T')
 	{
@@ -124,10 +119,10 @@ void VypsaniScore(int score) {
 		if (soubor == NULL) {
 			printf("Chyba pri otevirani souboru!\n");
 		}
-		fclose(soubor);
 	}
 
 	
+
 	// načtení score ze souboru
 	fclose(soubor);
 	soubor = fopen("score.txt", "w"); // otevření souboru pro zápis
@@ -150,15 +145,11 @@ void VypsaniScore(int score) {
 	}
  
 
-	for (int i = 0; i <= 5; i++) {
+	if (aktualni->poradi < 5) {
 		if (aktualni != NULL) {
 			fprintf(soubor, "%s\t%d\n", aktualni->jmeno, aktualni->score);
 			aktualni = aktualni->dalsi; // tak aby bylo vypsane dle poradi
 		}
-	}
-
-	if (noveScore->poradi > 5) {
-		free(noveScore);
 	}
 
 	

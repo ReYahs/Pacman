@@ -8,7 +8,7 @@ struct ZaznamScore {
 	int poradi;
 	struct ZaznamScore* dalsi;
 };
-
+extern int score;
 extern int pocetTecek;
 
 int GameScore(enum level lvl);
