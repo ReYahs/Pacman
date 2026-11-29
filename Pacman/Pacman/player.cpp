@@ -18,36 +18,35 @@ int playerY = 9;
 //     printf(PLAYER_COLOR "C(%d, %d)\n" RESET_COLOR, playerX, playerY);
 // }
 
-void movePlayer(char direction) {
+bool movePlayer(char direction) {
     checkTeleport(playerX, playerY);
+    switch (direction) {
+        case 'w':
+            if (playerY > 0 && mapData[playerY - 1][playerX] != '#') {
+                playerY--;
+            }
+            break;
+        case 's':
+            if (playerY < H - 1 && mapData[playerY + 1][playerX] != '#'){
+                playerY++;
+            }
+            break;
+        case 'a':
+            if (playerX > 0 && mapData[playerY][playerX - 1] != '#') {
+                playerX--;
+            }
+            break;
+        case 'd':
+            if (playerX < W - 1 && mapData[playerY][playerX + 1] != '#') {
+                playerX++;
+            }
+            break;
+    }
     if ((playerX == ghost1X && playerY == ghost1Y) || (playerX == ghost2X && playerY == ghost2Y) || (playerX == ghost3X && playerY == ghost3Y)){
         printf("Game Over! You were caught by a ghost.\n");
-        exit(0);
+        return false;
     }
-    else {
-        switch (direction) {
-            case 'w':
-                if (playerY > 0 && mapData[playerY - 1][playerX] != '#') {
-                    playerY--;
-                }
-                break;
-            case 's':
-                if (playerY < H - 1 && mapData[playerY + 1][playerX] != '#'){
-                    playerY++;
-                }
-                break;
-            case 'a':
-                if (playerX > 0 && mapData[playerY][playerX - 1] != '#') {
-                    playerX--;
-                }
-                break;
-            case 'd':
-                if (playerX < W - 1 && mapData[playerY][playerX + 1] != '#') {
-                    playerX++;
-                }
-                break;
-        }
-    }
+    return true;
 }
 
 void drawPlayeronMap(enum level lvl) {

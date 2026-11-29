@@ -91,7 +91,9 @@ int main()
         moveGhost1();
         moveGhost2();
         moveGhost3();
-        movePlayer(direction);
+        if (!movePlayer(direction)) {
+            break;
+        }
         lastMove = now;
 
         printf("\033[2J\033[H");
@@ -101,4 +103,8 @@ int main()
 
     std::chrono::milliseconds(150);
     }
+
+    #ifndef _WIN32
+    tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
+    #endif
 }

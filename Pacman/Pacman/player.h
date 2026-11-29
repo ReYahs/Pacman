@@ -5,6 +5,6 @@ extern int playerX;
 extern int playerY;
 
 // void playervisualize(void);
-void movePlayer(char direction);
+bool movePlayer(char direction);
 
 void drawPlayeronMap(enum level lvl);
