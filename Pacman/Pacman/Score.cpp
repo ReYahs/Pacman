@@ -110,7 +110,7 @@ void VypsaniScore(int score) {
 		printf("Chyba pameti!\n");
 		return;
 	}
-	strcpy_s(noveScore->jmeno, Username);
+	snprintf(noveScore->jmeno, sizeof(noveScore->jmeno), "%s", Username);
 	noveScore->score = score;
 	noveScore->poradi = 1;
 	noveScore->dalsi = NULL;
