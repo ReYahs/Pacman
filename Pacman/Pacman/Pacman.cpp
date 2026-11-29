@@ -14,6 +14,7 @@
 #include "ghost.h"
 #include "Maps.h"
 #include "Menu.h"
+#include "Score.h"
 
 
 using namespace std;
@@ -42,7 +43,7 @@ int main()
 
 	enum level lvl; // Nastavení levelu na 1
     lvl = Prvni;
- 
+    StartTecek(lvl);
    
     mapa(lvl);
 	Barva(); // Nastavení barvy konzole ve windows  (z menu.cpp)

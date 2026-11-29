@@ -13,10 +13,13 @@ using namespace std;
 #define Ghost_COLOR3 "\033[35m" //Magenta
 #define Ghost_BLUE "\033[34m"  //Blue
 
+const int OriginalPlayerX = 10;
+const int OriginalPlayerY = 9;
+
 bool blueMode = false;
 std::chrono::steady_clock::time_point blueModeEnd;
-int playerX = 10;
-int playerY = 9;
+int playerX = OriginalPlayerX;
+int playerY = OriginalPlayerY;
 
 // void playervisualize() {
 //     printf(PLAYER_COLOR "C(%d, %d)\n" RESET_COLOR, playerX, playerY);

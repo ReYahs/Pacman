@@ -11,8 +11,8 @@ struct ZaznamScore {
 extern int score;
 extern int pocetTecek;
 
-int GameScore(enum level lvl);
+int GameScore(enum level& lvl);
 void VypsaniScore(int score);
 void UlozScore();
-static int StartTecek(enum level lvl);
+int StartTecek(enum level lvl);
 enum level DalsiLevel(enum level lvl);

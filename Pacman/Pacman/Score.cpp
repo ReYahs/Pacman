@@ -2,6 +2,8 @@
 #include "Score.h"
 #include "Maps.h"
 #include "Menu.h"
+#include "ghost.h"
+#include "player.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <chrono>
@@ -14,13 +16,13 @@ bool uzZapsano = false;
 int StartTecek(enum level lvl) {
 	switch (lvl) {
 	case Prvni:
-		pocetTecek = 92;
+		pocetTecek = 95;
 		break;
 	case Druhy:
-		pocetTecek = 93;
+		pocetTecek = 96;
 		break;
 	case Treti:
-		pocetTecek = 91;
+		pocetTecek = 94;
 		break;
 	}
 	return pocetTecek;
@@ -30,6 +32,7 @@ enum level DalsiLevel(enum level lvl) {
 	switch (lvl) {
 	case Prvni: return Druhy;
 	case Druhy: return Treti;
+	case Treti: return Prvni;
 	default:    return Treti;
 	}
 }
@@ -40,17 +43,23 @@ void UlozScore() {
 	VypsaniScore(score);
 }
 
-void LevelUpdate(enum level* lvl) {
-	if (*lvl == Treti) {
-		printf("Vsechny levely dokonceny!\n");
-		UlozScore();
-	}
+bool LevelUpdate(enum level* lvl) {
 	*lvl = DalsiLevel(*lvl);
 	StartTecek(*lvl);
+	mapa(*lvl);
+	playerX = OriginalPlayerX;
+	playerY = OriginalPlayerY;
+	ghost1X = OriginalGhost1X;
+	ghost1Y = OriginalGhost1Y;
+	ghost2X = OriginalGhost2X;
+	ghost2Y = OriginalGhost2Y;
+	ghost3X = OriginalGhost3X;
+	ghost3Y = OriginalGhost3Y;
+	return true;
 }
 
 // \r pro přepsávání řádku
-int GameScore(enum level lvl) {
+int GameScore(enum level& lvl) {
 	char character = mapData[playerY][playerX];
 	auto lastMove = std::chrono::steady_clock::now();
 	// score v levelu
@@ -91,8 +100,9 @@ int GameScore(enum level lvl) {
 	// porovnávání s mapou 
 	
 	if (pocetTecek == 0) {
-		LevelUpdate(&lvl);
-		mapa(lvl);
+		if (!LevelUpdate(&lvl)) {
+			return false;
+		}
 	}
 	return score;
 }

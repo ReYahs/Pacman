@@ -4,6 +4,10 @@
 
 extern int playerX;
 extern int playerY;
+
+extern const int OriginalPlayerX;
+extern const int OriginalPlayerY;
+
 extern bool blueMode;
 extern std::chrono::steady_clock::time_point blueModeEnd;
 

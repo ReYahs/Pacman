@@ -3,12 +3,19 @@
 #include "Maps.h"
 using namespace std;
 
-int ghost1X = 9;
-int ghost1Y = 5;
-int ghost2X = 10;
-int ghost2Y = 5;
-int ghost3X = 11;
-int ghost3Y = 5;
+const int OriginalGhost1X = 9;
+const int OriginalGhost1Y = 5;
+const int OriginalGhost2X = 10;
+const int OriginalGhost2Y = 5;
+const int OriginalGhost3X = 11;
+const int OriginalGhost3Y = 5;
+
+int ghost1X = OriginalGhost1X;
+int ghost1Y = OriginalGhost1Y;
+int ghost2X = OriginalGhost2X;
+int ghost2Y = OriginalGhost2Y;
+int ghost3X = OriginalGhost3X;
+int ghost3Y = OriginalGhost3Y;
 
 random_device rd;
 mt19937 gen(rd());
