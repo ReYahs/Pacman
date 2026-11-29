@@ -63,6 +63,7 @@ bool movePlayer(char direction) {
         }
         else{
             printf("Game Over! You were caught by a ghost.\n");
+            UlozScore();
             return false;
         }
     }
