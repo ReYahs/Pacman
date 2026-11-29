@@ -4,27 +4,20 @@
 #include "Menu.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <chrono>
 
 int score = 0;
 int pocetTecek = 0;
 static int StartTecek(enum level lvl) {
 	switch (lvl) {
 	case Prvni:
-		return 94;
+		pocetTecek = 94;
 	case Druhy:
-		return 95;
+		pocetTecek = 95;
 	case Treti:
-		return 93;
+		pocetTecek = 93;
 	}
-	return 0;
-}
-
-void NastavTecky(enum level lvl) {
-	pocetTecek = StartTecek(lvl);
-}
-
-int LevelDokoncen(void) {
-	return pocetTecek <= 0;
+	return pocetTecek;
 }
 
 enum level DalsiLevel(enum level lvl) {
@@ -38,17 +31,18 @@ enum level DalsiLevel(enum level lvl) {
 void LevelUpdate(enum level* lvl) {
 	GameScore(*lvl);
 	if (*lvl == Treti) {
-		printf("Všechny levely dokončeny!\n");
+		printf("Vsechny levely dokonceny!\n");
 		VypsaniScore();
 		exit(0);
 	}
 	*lvl = DalsiLevel(*lvl);
-	NastavTecky(*lvl);
+	StartTecek(*lvl);
 }
 
 // \r pro přepsávání řádku
 int GameScore(enum level lvl) {
 	char character = mapData[playerY][playerX];
+	auto lastMove = std::chrono::steady_clock::now();
 	// score v levelu
 	// přidávání score ...
 
@@ -68,6 +62,8 @@ int GameScore(enum level lvl) {
 	else if (character == 'G') { // modrý duch
 		score = score + 200;
 	}
+
+	
 	if (character == 'T')
 	{
 		mapData[playerY][playerX] = ' ';
@@ -87,10 +83,12 @@ int GameScore(enum level lvl) {
 		}
 		
 	}
-
-	
 	// porovnávání s mapou 
 	
+	if (pocetTecek == 0) {
+		LevelUpdate(&lvl);
+		mapa(lvl);
+	}
 	
 	return score;
 }

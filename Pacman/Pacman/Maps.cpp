@@ -58,7 +58,7 @@ static int TresenY = 7;
 int mapa(enum level lvl) {
 
 	srand((time(NULL)));
-	int TresenNahodnyCas = rand() % 11 + 1;  // 1-11
+	int TresenNahodnyCas = 10*(rand() % 15 + 1);  // 1-15
 	
     switch (lvl) {
 	case Prvni:
@@ -74,10 +74,7 @@ int mapa(enum level lvl) {
     }
 
 	
-
-	for (int i = 0; i < TresenNahodnyCas; i++) {
-		mapData[TresenY][TresenX] = 'T';
-	}
+	
 	
 	return 0;
 }
