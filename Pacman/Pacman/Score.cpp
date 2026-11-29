@@ -9,9 +9,9 @@
 
 int score = 0;
 int pocetTecek = 0;
-static bool uzZapsano = false;
+bool uzZapsano = false;
 
-static int StartTecek(enum level lvl) {
+int StartTecek(enum level lvl) {
 	switch (lvl) {
 	case Prvni:
 		pocetTecek = 92;
