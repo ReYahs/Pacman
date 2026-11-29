@@ -46,17 +46,20 @@ bool movePlayer(char direction) {
             }
             break;
     }
-    if ((playerX == ghost1X && playerY == ghost1Y) || (playerX == ghost2X && playerY == ghost2Y) || (playerX == ghost3X && playerY == ghost3Y)){
+    if ((playerX == ghost1X && playerY == ghost1Y) || (playerX == ghost2X && playerY == ghost2Y) || (playerX == ghost3X && playerY == ghost3Y)){ //bluemode na duchovy přidá 200 na skóre
         if(blueMode){
             if (playerX == ghost1X && playerY == ghost1Y) {
+                score = score + 200;
                 ghost1X = 9;
                 ghost1Y = 5;
             }
             else if (playerX == ghost2X && playerY == ghost2Y) {
+                score = score + 200;
                 ghost2X = 10;
                 ghost2Y = 5;
             }
             else if (playerX == ghost3X && playerY == ghost3Y) {
+                score = score + 200;
                 ghost3X = 11;
                 ghost3Y = 5;
             }
