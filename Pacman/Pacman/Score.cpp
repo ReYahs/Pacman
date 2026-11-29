@@ -3,24 +3,51 @@
 #include "Maps.h"
 #include "Menu.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 int score = 0;
 int pocetTecek = 0;
 static int StartTecek(enum level lvl) {
 	switch (lvl) {
 	case Prvni:
-		return 93;
-	case Druhy:
 		return 94;
+	case Druhy:
+		return 95;
 	case Treti:
-		return 92;
+		return 93;
 	}
 	return 0;
 }
 
+void NastavTecky(enum level lvl) {
+	pocetTecek = StartTecek(lvl);
+}
+
+int LevelDokoncen(void) {
+	return pocetTecek <= 0;
+}
+
+enum level DalsiLevel(enum level lvl) {
+	switch (lvl) {
+	case Prvni: return Druhy;
+	case Druhy: return Treti;
+	default:    return Treti;
+	}
+}
+
+void LevelUpdate(enum level* lvl) {
+	GameScore(*lvl);
+	if (*lvl == Treti) {
+		printf("Všechny levely dokončeny!\n");
+		VypsaniScore();
+		exit(0);
+	}
+	*lvl = DalsiLevel(*lvl);
+	NastavTecky(*lvl);
+}
+
 // \r pro přepsávání řádku
 int GameScore(enum level lvl) {
-	int pocetTecek = StartTecek(lvl);
 	char character = mapData[playerY][playerX];
 	// score v levelu
 	// přidávání score ...
@@ -35,6 +62,7 @@ int GameScore(enum level lvl) {
 	else if (character == 'o') {
 		mapData[playerY][playerX] = ' ';
 		score = score + 100;
+		pocetTecek--;
 	}
 	// 200 bodu za každého ducha modrého
 	else if (character == 'G') { // modrý duch
@@ -67,16 +95,20 @@ int GameScore(enum level lvl) {
 	return score;
 }
 
-void VypsaniScore(enum level lvl) {
-	score = GameScore(lvl);
+void VypsaniScore() {
 	char ZAPISscore[7] = "0"; // 6 číslic score
 	sprintf(ZAPISscore, "%06d", score);
 
 	char NazevTabulky[2][6] = { "Jmeno", "Score" };
 	FILE* soubor;
 
-	soubor = fopen("score.txt", "a+");
+	soubor = fopen("score.txt", "r"); //txt soubor v build složce
 	// načtení score ze souboru
+	char myString[100];
+
+	fgets(myString, 100, soubor);
+
+
 	fprintf(soubor, "%s %s\n", NazevTabulky[0], NazevTabulky[1]);
 	fprintf(soubor, "%s %d\n", Username, score);
 	// výpis score

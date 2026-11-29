@@ -70,5 +70,7 @@ void drawPlayeronMap(enum level lvl) {
         }
         printf("\n");
     }
-	printf("Score: %d\n", GameScore(lvl));
+    printf("Score: %d\n", GameScore(lvl));
+
+   
 }

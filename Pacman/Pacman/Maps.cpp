@@ -3,6 +3,7 @@
 #include "Score.h"
 #include <stdio.h>
 #include <stdlib.h> // pro rand()
+#include <time.h> // srand((time(NULL)))
 #include <string.h>
 
 char mapData[H][W + 1];
@@ -55,12 +56,13 @@ static int TresenX = 10;
 static int TresenY = 7;
 
 int mapa(enum level lvl) {
+
+	srand((time(NULL)));
 	int TresenNahodnyCas = rand() % 11 + 1;  // 1-11
 	
     switch (lvl) {
 	case Prvni:
         memcpy(mapData, mapa1, sizeof(mapData));
-		
 		break;
 	case Druhy:
 		memcpy(mapData, mapa2, sizeof(mapData));
@@ -70,7 +72,9 @@ int mapa(enum level lvl) {
         //     destination, source, number of bytes (11 * 23 = 253)
 		break;
     }
+
 	
+
 	for (int i = 0; i < TresenNahodnyCas; i++) {
 		mapData[TresenY][TresenX] = 'T';
 	}

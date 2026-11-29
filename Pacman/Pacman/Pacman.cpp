@@ -45,20 +45,11 @@ int main()
 	enum level lvl; // Nastavení levelu na 1
     printf("Zadejte level (1, 2, 3): ");
     scanf("%d", &lvl);
-    /*
-    while (lvl != 1 && lvl != 2 && lvl != 3) {
-        printf("\nNespravne zadani levelu");
-        printf("\nZadejte level (1, 2, 3): ");
-        scanf("%d", &lvl);
-    } 
-    
-    */
-   
+      
  
     mapa(lvl);
 	Barva(); // Nastavení barvy konzole ve windows  (z menu.cpp)
     menu();
- 
 
 	printf("\033[2J\033[H");
     auto lastMove = std::chrono::steady_clock::now();
