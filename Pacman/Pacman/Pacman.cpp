@@ -43,17 +43,6 @@ int main()
 	enum level lvl; // Nastavení levelu na 1
     printf("Zadejte level (1, 2, 3): ");
     scanf("%d", &lvl);
-<<<<<<< HEAD
-      
- 
-    mapa(lvl);
-	Barva(); // Nastavení barvy konzole ve windows  (z menu.cpp)
-    menu();
-
-	printf("\033[2J\033[H");
-    auto lastMove = std::chrono::steady_clock::now();
-	while (1) {
-=======
     /*
     while (lvl != 1 && lvl != 2 && lvl != 3) {
         printf("\nNespravne zadani levelu");
@@ -67,7 +56,6 @@ int main()
 	Barva(); // Nastavení barvy konzole ve windows  (z menu.cpp)
     menu();
  
->>>>>>> d1c4d595c861a629117631f854c69da738e1df64
     #ifndef _WIN32
         struct termios oldt, newt;
 
@@ -82,6 +70,7 @@ int main()
 	printf("\033[2J\033[H");
     auto lastMove = std::chrono::steady_clock::now();
 	while (1) {
+    
     #ifdef _WIN32
         if (_kbhit()) {
             direction = _getch();
@@ -95,7 +84,7 @@ int main()
             direction = getchar();
         }
     #endif
-    
+
     auto now = std::chrono::steady_clock::now();
 
     if (now - lastMove >= std::chrono::milliseconds(150)) {
