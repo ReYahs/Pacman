@@ -58,10 +58,12 @@ bool LevelUpdate(enum level* lvl) {
 	return true;
 }
 
+
+
 // \r pro přepsávání řádku
 int GameScore(enum level& lvl) {
 	char character = mapData[playerY][playerX];
-	auto lastMove = std::chrono::steady_clock::now();
+	
 	// score v levelu
 	// přidávání score ...
 
@@ -84,15 +86,18 @@ int GameScore(enum level& lvl) {
 		switch (lvl) {
 			// 100 bodu za každou T (třešeň) lv 1
 		case Prvni:
-			score = score + 100;
+			score = score + 300;
+			pocetTecek--;
 			break;
 			// 300 bodu za každou T (třešeň) lv 2
 		case Druhy:
-			score = score + 300;
+			score = score + 400;
+			pocetTecek--;
 			break;
 			// 500 bodu za každou T (třešeň) lv 3
 		case Treti:
 			score = score + 500;
+			pocetTecek--;
 			break;
 		}
 		
@@ -104,6 +109,9 @@ int GameScore(enum level& lvl) {
 			return false;
 		}
 	}
+
+
+
 	return score;
 }
 

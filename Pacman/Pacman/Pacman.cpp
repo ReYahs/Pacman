@@ -43,8 +43,7 @@ int main()
 
 	enum level lvl; // Nastavení levelu na 1
     lvl = Prvni;
-    StartTecek(lvl);
-   
+    StartTecek(lvl);   
     mapa(lvl);
 	Barva(); // Nastavení barvy konzole ve windows  (z menu.cpp)
     menu();
@@ -92,6 +91,7 @@ int main()
 
         printf("\033[2J\033[H");
     drawPlayeronMap(lvl);
+    ZobrazeniTresen();
     fflush(stdout);
     }
 
